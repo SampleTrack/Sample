@@ -1117,7 +1117,7 @@ async def report_action_callback(query: CallbackQuery, bot: Bot):
         await query.message.edit_reply_markup(reply_markup=None)
         return
 
-    if len(parts) != 6:
+    if len(parts) != 5:
         await query.answer("Invalid report.", show_alert=True)
         return
 
