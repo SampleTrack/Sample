@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: groupguard
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m app.main
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: MONGO_URI
+        sync: false
+      - key: LOG_CHANNEL
+        sync: false
+      - key: SUPPORT_CHAT
+        sync: false
+      - key: WEBHOOK_SECRET
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: 3.11.9
